@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mama</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Cute & Rounded -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="./style.css">
+
+</head>
+<body class="min-h-screen flex flex-col items-center relative">
+
+    <!-- Background Music (Hidden) -->
+    <!-- Note: Browsers require user interaction to play audio. It triggers on the button click. -->
+    <audio id="birthdaySong" loop>
+        <source src="./7490803067663813906_3.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Bunting Flags (Top Decoration) -->
+    <div class="bunting">
+        <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+        <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+    </div>
+
+    <!-- ================= PAGE 1: WELCOME SCREEN ================= -->
+    <div id="page1" class="flex flex-col items-center justify-center min-h-screen w-full px-4 z-20">
+        
+        <!-- Animated Elements -->
+        <div class="absolute top-20 left-10 text-pink-400 text-4xl animate-bounce-slow">
+            <i class="fa-solid fa-star"></i>
+        </div>
+        <div class="absolute bottom-20 right-10 text-yellow-400 text-3xl animate-bounce-slow" style="animation-delay: 1s;">
+            <i class="fa-solid fa-heart"></i>
+        </div>
+
+        <!-- Main Title Group -->
+        <div class="text-center mb-8 relative">
+            <!-- Cute Hat Graphic (CSS/Icon based) -->
+            <div class="absolute -top-16 -right-4 transform rotate-12 text-6xl text-pink-500 drop-shadow-lg">
+                <i class="fa-solid fa-cake-candles"></i>
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl font-black uppercase text-stroke tracking-wider mb-2" style="font-family: 'Fredoka', sans-serif;">
+                Happy <br> Birthday
+            </h1>
+        </div>
+
+        <!-- Date Badge -->
+        <div class="bg-[#ff758c] text-white px-8 py-2 rounded-full border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-8 flex items-center gap-3">
+            <i class="fa-solid fa-star text-yellow-300"></i>
+            <span class="text-xl font-bold">5 Dec</span> <!-- ရက်စွဲ ပြောင်းရန် -->
+            <i class="fa-solid fa-star text-yellow-300"></i>
+        </div>
+
+        <!-- Avatar/Character Image -->
+        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-black overflow-hidden bg-white mb-8 shadow-xl relative z-10 animate-bounce-slow">
+            <!-- Replace src below with Mama's photo or a cartoon avatar -->
+            <img src="./photo/photo_1_2025-12-02_17-21-14.jpg" alt="Mama Avatar" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Call to Action -->
+        <div class="relative z-20">
+            <p class="text-pink-500 font-bold mb-2 text-center text-lg animate-pulse"> မမ အတွက် လက်ဆောင်လေး</p>
+            <button onclick="openGift()" class="pink-btn text-white text-xl md:text-2xl font-bold py-3 px-8 rounded-xl flex items-center gap-3">
+                <span>Click Here Mama</span>
+                <i class="fa-regular fa-envelope"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 2: MEMORIES & WISHES ================= -->
+    <div id="page2" class="hidden-section w-full min-h-screen pb-20 z-20">
+        
+        <!-- Header -->
+        <header class="bg-white/80 backdrop-blur-md sticky top-0 z-30 shadow-sm border-b-2 border-pink-200 p-4 flex justify-between items-center">
+            <h2 class="text-2xl font-bold text-pink-600">To: Dearest Mama</h2>
+            <button onclick="toggleMusic()" class="bg-pink-100 p-2 rounded-full text-pink-600 hover:bg-pink-200 transition">
+                <i id="musicIcon" class="fa-solid fa-volume-high"></i>
+            </button>
+        </header>
+
+        <div class="container mx-auto px-4 pt-8">
+            
+            <!-- Message Card -->
+            <div class="bg-white rounded-2xl p-8 mb-12 shadow-lg border-2 border-pink-200 text-center max-w-2xl mx-auto transform hover:scale-[1.02] transition duration-300">
+                <h3 class="text-3xl font-bold text-pink-500 mb-4 font-['Padauk']">ပျော်ရွှင်ဖွယ် မွေးနေ့ပါ မမ</h3>
+                <p class="text-gray-700 text-lg leading-relaxed font-['Padauk'] mb-4">
+                  ဒီနှစ်မွေးနေ့မှစပြီး နောင်နှစ်ပေါင်းများစွာတိုင် ပျော်ရွှင်မှုတွေပဲ ရပါစေနော်။
+                </p>
+                <div class="text-pink-400 text-4xl mt-4">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+            </div>
+
+            <!-- Memories Grid -->
+            <h3 class="text-center text-3xl font-bold text-gray-800 mb-8 text-stroke-sm">Sweet Memories</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Photo 1 -->
+                <div class="photo-card">
+                    <div class="h-64 overflow-hidden rounded mb-2 bg-gray-200">
+                        <img src="./photo/photo_4_2025-12-02_17-21-14.jpg" class="w-full h-full object-cover" alt="Memory 1">
+                    </div>
+                    <p class="text-center font-handwriting text-gray-600 font-bold">လှပသော အချိန်လေးများ</p>
+                </div>
+                
+                <!-- Photo 2 -->
+                <div class="photo-card">
+                    <div class="h-64 overflow-hidden rounded mb-2 bg-gray-200">
+                        <img src="./photo/photo_7_2025-12-02_17-21-14.jpg" class="w-full h-full object-cover" alt="Memory 2">
+                    </div>
+                    <p class="text-center font-handwriting text-gray-600 font-bold">တောင်တန်းကြီးနှင့်အပြိုင် လှပနေသော</p>
+                </div>
+
+
+                 
+                <!-- Photo 2 -->
+                <div class="photo-card">
+                    <div class="h-64 overflow-hidden rounded mb-2 bg-gray-200">
+                        <img src="./photo/photo_6_2025-12-02_17-21-14.jpg" class="w-full h-full object-cover" alt="Memory 2">
+                    </div>
+                    <p class="text-center font-handwriting text-gray-600 font-bold">ပန်းခင်းနှင့်အပြိုင်</p>
+                </div>
+
+                <!-- Photo 3 -->
+                <div class="photo-card">
+                    <div class="h-64 overflow-hidden rounded mb-2 bg-gray-200">
+                        <img src="./photo/photo_3_2025-12-02_17-21-14.jpg" class="w-full h-full object-cover" alt="Memory 3">
+                    </div>
+                    <p class="text-center font-handwriting text-gray-600 font-bold">ရိုးရိုးလေးနဲ့လှပနေသော</p>
+                </div>
+                
+                <!-- Add more photos here by copying the div block above -->
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center pb-8">
+                <p class="text-gray-500 font-['Padauk']">Love you so much, Mama! ❤️<br> Created by</span> <a
+                href="https://github.com/Atliol" target="_blank">myokyawthu</a></p>
+                <button onclick="location.reload()" class="mt-4 text-pink-500 ">Replay Animation</button>
+             
+                
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Balloon Container -->
+    <div id="balloon-container"></div>
+
+    <script>
+        // --- Configuration ---
+        const music = document.getElementById('birthdaySong');
+        let isPlaying = false;
+
+        // --- Page Transition Logic ---
+        function openGift() {
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+
+            // Play Music
+            playMusic();
+
+            // Fade out Page 1
+            page1.style.opacity = '0';
+            page1.style.transition = 'opacity 0.5s';
+            
+            setTimeout(() => {
+                page1.style.display = 'none';
+                
+                // Show Page 2
+                page2.style.display = 'block';
+                // Trigger reflow
+                void page2.offsetWidth; 
+                page2.style.opacity = '1';
+                page2.classList.add('fade-in');
+
+                // Start Balloon Animation
+                startBalloons();
+            }, 500);
+        }
+
+        // --- Music Control ---
+        function playMusic() {
+            music.volume = 0.5;
+            music.play().then(() => {
+                isPlaying = true;
+                updateMusicIcon();
+            }).catch(error => {
+                console.log("Autoplay blocked, user interaction required.");
+            });
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                isPlaying = false;
+            } else {
+                music.play();
+                isPlaying = true;
+            }
+            updateMusicIcon();
+        }
+
+        function updateMusicIcon() {
+            const icon = document.getElementById('musicIcon');
+            if (isPlaying) {
+                icon.classList.remove('fa-volume-xmark');
+                icon.classList.add('fa-volume-high');
+            } else {
+                icon.classList.remove('fa-volume-high');
+                icon.classList.add('fa-volume-xmark');
+            }
+        }
+
+        // --- Balloon Logic ---
+        const balloonColors = ['#ff758c', '#ffb7b2', '#ffdac1', '#e2f0cb', '#b5ead7', '#c7ceea'];
+
+        function createBalloon() {
+            const container = document.getElementById('balloon-container');
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+            
+            // Random Color
+            const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+            balloon.style.backgroundColor = color;
+            
+            // Random Position
+            const leftPosition = Math.floor(Math.random() * 100);
+            balloon.style.left = leftPosition + 'vw';
+            
+            // Random Size
+            const size = Math.floor(Math.random() * 20) + 30; // 30px to 50px
+            balloon.style.width = size + 'px';
+            balloon.style.height = (size * 1.2) + 'px';
+            
+            // Random Animation Duration
+            const duration = Math.floor(Math.random() * 5) + 5; // 5s to 10s
+            balloon.style.animationDuration = duration + 's';
+
+            container.appendChild(balloon);
+
+            // Remove after animation
+            setTimeout(() => {
+                balloon.remove();
+            }, duration * 1000);
+        }
+
+        function startBalloons() {
+            // Create a bunch immediately
+            for(let i=0; i<5; i++) createBalloon();
+            
+            // Continue creating
+            setInterval(createBalloon, 800);
+        }
+
+    </script>
+</body>
+</html>
